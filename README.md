@@ -12,7 +12,7 @@
     cd tls-dpl
     cargo build --release
     
-    cargo run -- [text] -l[lang] modes[-v || --verbose, -h || --help]
+    cargo run -- [text] -l[lang] [-v or --verbose, -h or --help]
     or
-    deep-cli [text] -l[lang] modes[-v || --verbose, -h || --help]
+    deep-cli [text] -l[lang] [-v or --verbose, -h or --help]
 ```
