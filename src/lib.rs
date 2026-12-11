@@ -25,6 +25,7 @@ pub struct Arguments {
     pub help: bool,
 }
 
+//Read the env shell variable or read a config file
 pub fn get_api_key() -> Result<String, Box<dyn Error>> {
     let content = fs::read_to_string(".env")?;
     Ok(content.trim().to_string())
