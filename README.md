@@ -10,8 +10,8 @@
 #### Usage/Compile
 - For compiling make sure to have cargo and rustc
 ```bash
-    git clone https://github.com/Fanty1107/tls-dpl.git
-    cd tls-dpl
+    git clone https://github.com/Fanty1107/deep-cli.git
+    cd deep-cli
     cargo build --release
     
     cargo run -- [text] -l[lang] [-v or --verbose, -h or --help]
