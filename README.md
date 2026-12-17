@@ -4,6 +4,7 @@
 - You can chose which language for translating
 - Uses deepl api for translating so get a key for free
 - Api auto detect source language
+- Put your api key in a shell env DEEP_CLI or in ~/.config/deep-cli/deep.env file or in a .env file in current directory
 
 #### Usage/Compile
 - For compiling make sure to have cargo and rustc
