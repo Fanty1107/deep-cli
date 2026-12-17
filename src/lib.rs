@@ -24,10 +24,41 @@ pub struct Arguments {
     pub verbose: bool,
     pub help: bool,
 }
+fn read_config() -> Result<String, Box<dyn Error>> {
+    let filename = "deep.env";
+    let path = std::env::home_dir().expect("Could not determinate home dir");
+    let abs_path = path.join(".config").join("deep-cli");
+    let file_path = abs_path.join(filename);
+    let content = fs::read_to_string(file_path)?;
+    Ok(content)
+}
+fn read_shell_env() -> Option<String> {
+    match std::env::var("DEEP_CLI") {
+        Ok(value) => return Some(value),
+        Err(_) => {
+            return None;
+        }
+    }
+}
 
 //Read the env shell variable or read a config file
 pub fn get_api_key() -> Result<String, Box<dyn Error>> {
-    let content = fs::read_to_string(".env")?;
+    let content = match read_shell_env() {
+        Some(value) => value,
+        None => match fs::read_to_string(".env") {
+            Ok(value) => value,
+            Err(_) => match read_config() {
+                Ok(value) => value,
+                Err(_) => {
+                    return Err(std::io::Error::new(
+                        std::io::ErrorKind::NotFound,
+                        "No such .env, shell env or deep.env file",
+                    )
+                    .into());
+                }
+            },
+        },
+    };
     Ok(content.trim().to_string())
 }
 pub fn tokenizer_args() -> Arguments {

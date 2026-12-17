@@ -10,7 +10,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
         exit(0);
     }
     let payload = parse_args(args.clone());
-    let api_key = get_api_key()?;
+    let api_key = match get_api_key() {
+        Ok(value) => value,
+        Err(e) => {
+            eprintln!("Error: {}", e);
+            std::process::exit(1);
+        }
+    };
     let data = make_request(&api_key, &payload)
         .await
         .expect("[Error] in making request");
